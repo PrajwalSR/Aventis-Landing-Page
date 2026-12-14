@@ -1,0 +1,53 @@
+/*
+  Aventis, the globe direction.
+  Prussian blue surfaces, bond-paper sections, one amber beacon accent.
+  One typeface (Geist): tight and heavy for headlines, regular for reading,
+  tabular figures for amounts and references.
+*/
+
+:root {
+  /* colour */
+  --prussian: #0b2038;
+  --prussian-deep: #061627;
+  --prussian-lift: #12304f;
+  --prussian-line: rgba(157, 180, 204, 0.2);
+
+  --bond: #f3f5f2;
+  --bond-deep: #e7ebe7;
+  --bond-line: rgba(12, 27, 43, 0.14);
+
+  --ink: #0c1b2b;
+  --ink-soft: #485a6c;
+  --haze: #9db4cc;
+  --mist: #dfe8f0;
+
+  --beacon: #ffb02e;
+  --beacon-deep: #b86f00;
+  --beacon-wash: rgba(255, 176, 46, 0.14);
+
+  --legacy: #8a94a0;
+  --legacy-deep: #5f6a76;
+
+  /* type */
+  --font: 'Geist Variable', 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-base: 1.0625rem;
+  --t-md: 1.3125rem;
+  --t-lg: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --t-xl: clamp(1.875rem, 1.25rem + 2vw, 2.75rem);
+  --t-2xl: clamp(2.75rem, 1.1rem + 5.2vw, 5.5rem);
+
+  /* space */
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
+  --band-y: clamp(2.5rem, 1.5rem + 2.5vw, 4rem);
+  --wrap: 76rem;
+
+  /* shape: controls are softly squared, documents are crisp */
+  --r-control: 6px;
+  --r-sheet: 3px;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* a soft overshoot, for things that land */
+  --ease-spring: cubic-bezier(0.2, 1.15, 0.3, 1);
+}

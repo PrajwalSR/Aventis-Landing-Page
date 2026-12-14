@@ -1,0 +1,109 @@
+/*
+  The switcher sits above every direction, so it carries its own colours and type rather
+  than reading any one direction's tokens.
+*/
+.direction-switcher {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.14);
+  color: #0a0a0a;
+  font-family: 'Geist Variable', system-ui, sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.direction-switcher__label {
+  padding-inline: 0.6rem 0.3rem;
+  color: rgb(10 10 10 / 0.55);
+}
+
+.direction-switcher__link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: inherit;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.direction-switcher__link:hover {
+  background: rgb(0 0 0 / 0.07);
+}
+
+.direction-switcher__link[aria-current='page'] {
+  background: #0a0a0a;
+  color: #fff;
+}
+
+.direction-switcher__link:focus-visible {
+  outline: 2px solid #0a0a0a;
+  outline-offset: 2px;
+}
+
+/* the direction's name, shown above the number on hover or keyboard focus */
+.direction-switcher__link::after {
+  content: attr(data-name);
+  position: absolute;
+  right: 50%;
+  bottom: calc(100% + 0.6rem);
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  background: #0a0a0a;
+  color: #fff;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(50%, 4px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.direction-switcher__link:hover::after,
+.direction-switcher__link:focus-visible::after {
+  opacity: 1;
+  transform: translate(50%, 0);
+}
+
+/* the last tooltip would run off the right edge, so it lines up with the pill instead */
+.direction-switcher__link:last-child::after {
+  right: -0.25rem;
+  transform: translateY(4px);
+}
+
+.direction-switcher__link:last-child:hover::after,
+.direction-switcher__link:last-child:focus-visible::after {
+  transform: none;
+}
+
+@media (max-width: 540px) {
+  .direction-switcher__label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .direction-switcher__link,
+  .direction-switcher__link::after {
+    transition: none;
+  }
+}

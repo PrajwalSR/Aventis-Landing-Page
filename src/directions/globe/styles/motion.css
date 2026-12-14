@@ -1,0 +1,61 @@
+/*
+  Motion layer.
+  - Scroll reveals: lib/motion.ts marks elements with data-reveal as they come into view.
+    The attribute is only ever set by script, so the page is fully visible without it.
+  - Pointer glow: elements marked data-spot get a soft light that follows the cursor.
+  Everything here is switched off for visitors who ask for reduced motion.
+*/
+
+/* the attribute is repeated to raise specificity above single-class component rules */
+[data-reveal][data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 1.75rem, 0);
+  filter: blur(10px);
+  will-change: opacity, transform, filter;
+}
+
+[data-reveal][data-reveal='in'] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 0.8s var(--ease-out) var(--reveal-delay, 0ms),
+    transform 1s var(--ease-spring) var(--reveal-delay, 0ms),
+    filter 0.8s var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+[data-spot] {
+  position: relative;
+}
+
+[data-spot]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    24rem circle at var(--mx, 50%) var(--my, 50%),
+    rgba(157, 180, 204, 0.12),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
+  pointer-events: none;
+}
+
+[data-spot]:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal][data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  [data-spot]::before {
+    display: none;
+  }
+}

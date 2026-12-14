@@ -1,0 +1,342 @@
+/*
+  Why us: the same invoice sent by bank wire and by Aventis, side by side.
+  Wire side in mid grey (--warm), Aventis side in black (--green).
+  Sized to sit on one screen from 1024x700 up, so vertical spacing follows the viewport height.
+*/
+
+#why.section {
+  padding-block: clamp(2rem, 5vh, 4.5rem);
+}
+
+#why .head {
+  margin-bottom: clamp(1rem, 3vh, 2.5rem);
+}
+
+.why-side {
+  display: grid;
+  justify-items: start;
+  gap: clamp(0.75rem, 2vh, 1.25rem);
+}
+
+/* ---------- corridor switch ---------- */
+
+.why-corridors {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+}
+
+.why-corridors::before {
+  content: '';
+  position: absolute;
+  inset: -1px 50% -1px -1px;
+  background: var(--green);
+  transform: translateX(calc(100% * var(--selected)));
+  transition: transform 0.45s var(--ease);
+}
+
+.why-corridors button {
+  position: relative;
+  height: 2.25rem;
+  padding-inline: 1rem;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.3s var(--ease);
+}
+
+.why-corridors button:hover {
+  color: var(--ink);
+}
+
+.why-corridors button[aria-pressed='true'] {
+  color: var(--paper);
+}
+
+.why-corridors button:focus-visible {
+  outline-offset: 4px;
+}
+
+/* ---------- the comparison ---------- */
+
+/* a real table for assistive tech, laid out as a stack of grid rows */
+.why-table,
+.why-table thead,
+.why-table tbody {
+  display: block;
+}
+
+/* zero specificity, so the column heads below keep their own weight */
+:where(.why-table th) {
+  font-weight: inherit;
+  text-align: start;
+}
+
+.why-card {
+  --cols: clamp(7.5rem, 13vw, 11rem) minmax(0, 1fr) minmax(0, 1fr);
+  --cell-y: clamp(0.4rem, 1.15vh, 0.8rem);
+  --cell-x: clamp(0.75rem, 1.4vw, 1.25rem);
+  overflow: clip;
+}
+
+.why-row {
+  display: grid;
+  grid-template-columns: var(--cols);
+  border-top: 1px solid var(--line);
+  font-size: clamp(0.875rem, 0.8rem + 0.15vw, 0.9375rem);
+  line-height: 1.35;
+}
+
+.why-row--head {
+  border-top: 0;
+}
+
+.why-label,
+.why-cell {
+  min-width: 0;
+  padding: var(--cell-y) var(--cell-x);
+}
+
+.why-label {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+
+.why-cell--wire {
+  color: var(--ink-2);
+}
+
+.why-cell--aventis {
+  background: var(--green-wash);
+  color: var(--ink);
+}
+
+/* column heads */
+.why-col {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.why-col::before {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--warm);
+}
+
+.why-cell--aventis.why-col::before {
+  background: var(--green);
+}
+
+/* what it costs */
+.why-cost > .num {
+  font-size: clamp(1.125rem, 0.9rem + 0.6vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.why-cell--wire .why-cost > .num {
+  color: var(--warm);
+}
+
+.why-rate {
+  font-size: var(--t-small);
+  color: var(--ink-3);
+}
+
+.why-cell--aventis .why-rate {
+  color: var(--ink-2);
+}
+
+/* where the cost goes: both bars share one scale, the wire total */
+.why-bar {
+  --gaps: 0px;
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  margin: 0.2rem 0 0.5rem;
+}
+
+.why-bar--wire {
+  --gaps: 6px;
+}
+
+.why-seg {
+  flex: none;
+  width: 0;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--warm);
+  transition: width 0.8s var(--ease);
+}
+
+.why-cell--aventis .why-seg {
+  background: var(--green);
+}
+
+.why-card.is-shown .why-seg {
+  width: calc(var(--share) * (100% - var(--gaps)));
+  transition-delay: calc(var(--row, 0) * 80ms + 320ms);
+}
+
+.why-card.is-settled .why-seg {
+  transition-delay: 0s;
+}
+
+.why-cuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1rem;
+  font-size: var(--t-label);
+  line-height: 1.4;
+}
+
+.why-cuts .num {
+  color: var(--ink);
+}
+
+/* text that changes with the corridor eases in */
+.why-swap {
+  display: block;
+  animation: why-swap 0.5s var(--ease) both;
+}
+
+@keyframes why-swap {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+
+/* ---------- the result ---------- */
+
+.why-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem var(--gutter);
+  padding: clamp(0.6rem, 1.6vh, 1rem) var(--cell-x);
+  background: var(--green);
+  color: var(--paper);
+}
+
+.why-kept {
+  font-size: var(--t-lede);
+  font-weight: 500;
+}
+
+.why-kept-num {
+  display: inline-block;
+  margin-inline: 0.15em;
+  font-size: clamp(1.5rem, 4.2vh, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.why-note {
+  font-size: var(--t-label);
+  color: var(--green-soft);
+}
+
+/* ---------- rows enter in order ---------- */
+
+.why-row,
+.why-result {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+  transition-delay: calc(var(--row, 0) * 80ms + 120ms);
+}
+
+.why-card.is-shown .why-row,
+.why-card.is-shown .why-result {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- narrow screens: label on top, the two sides beneath ---------- */
+
+@media (max-width: 760px) {
+  .why-corridors {
+    justify-self: stretch;
+  }
+
+  .why-corridors button {
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .why-card {
+    --cols: minmax(0, 1fr) minmax(0, 1fr);
+    --cell-y: 0.625rem;
+    --cell-x: 0.75rem;
+  }
+
+  .why-label {
+    grid-column: 1 / -1;
+    padding-bottom: 0.25rem;
+    color: var(--ink-3);
+    font-size: var(--t-label);
+  }
+
+  .why-row--head .why-label {
+    display: none;
+  }
+
+  .why-row:not(.why-row--head) .why-cell {
+    padding-top: 0.375rem;
+  }
+
+  .why-cost > .num {
+    font-size: 1.25rem;
+  }
+
+  .why-result {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .why-kept-num {
+    font-size: 2rem;
+  }
+}
+
+/* ---------- reduced motion: everything in place, values change without rolling ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .why-corridors::before,
+  .why-corridors button,
+  .why-row,
+  .why-result,
+  .why-seg {
+    transition: none;
+  }
+
+  .why-row,
+  .why-result {
+    opacity: 1;
+    transform: none;
+  }
+
+  .why-seg {
+    width: calc(var(--share) * (100% - var(--gaps)));
+  }
+
+  .why-swap {
+    animation: none;
+  }
+}

@@ -1,0 +1,1173 @@
+/*
+  The step-by-step hero demo.
+  One white card plays the four stages of a single payment. Every animated part rests in its
+  finished state; the animations only run while its stage has `is-play`, and play from that
+  resting state's starting point. So reduced motion, and a stage that is not playing, show
+  the finished picture.
+*/
+
+.hst {
+  --hst-stage: 3.4s; /* kept in step with STAGE_MS in HeroSteps.tsx */
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--lift);
+  overflow: hidden;
+}
+
+/* ---------- the four stage buttons ---------- */
+
+.hst__tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-inline: 0.5rem;
+}
+
+.hst__tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: clamp(0.75rem, 1.8vh, 1rem) 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: clamp(0.875rem, 0.8rem + 0.25vw, 1rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-align: left;
+  transition: color 0.3s var(--ease);
+}
+
+.hst__tab:hover {
+  color: var(--ink-2);
+}
+
+.hst__tab:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--r-md);
+}
+
+.hst__tab.is-done {
+  color: var(--ink-2);
+}
+
+.hst__tab.is-now {
+  color: var(--ink);
+}
+
+.hst__tab-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.is-now .hst__tab-n {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.is-done .hst__tab-n {
+  border-color: transparent;
+}
+
+.hst__tab-n .hst-tick {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.hst__tab-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* the thin green bar that fills over the time a stage is shown */
+.hst__bar {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.hst__bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--green-mid);
+  transform-origin: left center;
+  animation: hst-bar var(--hst-stage) linear both;
+}
+
+@keyframes hst-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- the viewport ---------- */
+
+.hst__view {
+  position: relative;
+  display: grid;
+  height: clamp(20rem, 52vh, 28rem);
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.hst__panel {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(1rem, 2.6vh, 1.5rem) clamp(1rem, 2.4vw, 1.75rem) clamp(0.85rem, 2vh, 1.15rem);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(0.5rem);
+  filter: blur(3px);
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.8s var(--ease),
+    filter 0.5s var(--ease),
+    visibility 0s linear 0.8s;
+}
+
+.hst__panel.is-out {
+  transform: translateX(-0.5rem);
+}
+
+.hst__panel.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 0.7s var(--ease) 0.15s,
+    transform 0.95s var(--ease) 0.15s,
+    filter 0.7s var(--ease) 0.15s,
+    visibility 0s;
+}
+
+.hst__picture {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.hst__cap {
+  padding-top: clamp(0.6rem, 1.6vh, 0.9rem);
+  font-size: var(--t-small);
+  line-height: 1.4;
+  text-align: center;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+/* while the hero is off screen or the tab is hidden, everything holds still */
+.hst.is-paused .hst__view *,
+.hst.is-paused .hst__bar-fill {
+  animation-play-state: paused;
+}
+
+/* ---------- shared parts ---------- */
+
+.sa,
+.sr {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--lift);
+}
+
+.hst-chip {
+  padding: 0.32rem 0.65rem;
+  border-radius: 999px;
+  background: var(--panel-deep);
+  color: var(--ink-2);
+  font-size: var(--t-label);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hst-chip--ok {
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+.hst-chip--paid {
+  background: var(--green);
+  color: var(--paper);
+}
+
+.hst-big {
+  font-size: clamp(1.9rem, 1.2rem + 1.7vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.hst-tick {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.hst-tick circle {
+  fill: var(--green-tint);
+}
+
+.hst-tick path {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@keyframes hst-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(3px);
+  }
+}
+
+@keyframes hst-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hst-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes hst-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* two chips stacked in one place, so one can give way to the other */
+.sa__chips {
+  display: inline-grid;
+  justify-items: end;
+}
+
+.sa__chips > * {
+  grid-area: 1 / 1;
+}
+
+/* ---------- 1. approve ---------- */
+
+.sa {
+  width: min(100%, 27rem);
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.sa__top,
+.sr__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: var(--t-label);
+  color: var(--ink-2);
+}
+
+.sa__name {
+  margin-top: clamp(0.6rem, 1.8vh, 1rem);
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.sa .hst-big {
+  margin-top: 0.15rem;
+}
+
+.sa__due {
+  margin-top: 0.2rem;
+  font-size: var(--t-small);
+  color: var(--ink-2);
+}
+
+.sa__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: clamp(0.8rem, 2.2vh, 1.25rem);
+  padding-top: clamp(0.8rem, 2.2vh, 1.25rem);
+  border-top: 1px solid var(--line);
+}
+
+.sa__approved {
+  flex: 1 1 10rem;
+  font-size: var(--t-label);
+  line-height: 1.4;
+  color: var(--green);
+}
+
+/* the ERP's button; it rests pressed, in green */
+.sa__button {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 2.5rem;
+  padding-inline: 1rem;
+  border-radius: var(--r-sm);
+  background: var(--green);
+  color: var(--paper);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sa__cursor {
+  position: absolute;
+  left: 62%;
+  top: 55%;
+  width: 1.15rem;
+  pointer-events: none;
+}
+
+.sa__cursor-art {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sa__cursor-art path {
+  fill: var(--ink);
+  stroke: var(--sheet);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.sa__chip-before {
+  opacity: 0;
+}
+
+.is-play .sa__cursor {
+  animation: hst-cursor 1.05s var(--ease) 0.2s both;
+}
+
+.is-play .sa__cursor-art {
+  transform-origin: 20% 10%;
+  animation: hst-click 0.3s ease-in-out 1.25s both;
+}
+
+.is-play .sa__button {
+  animation: hst-press 0.45s var(--ease) 1.3s both;
+}
+
+.is-play .sa__chip-before {
+  animation: hst-out 0.3s var(--ease) 1.45s both;
+}
+
+.is-play .sa__chip-after {
+  animation: hst-pop 0.45s var(--ease) 1.5s both;
+}
+
+.is-play .sa__approved {
+  animation: hst-rise 0.5s var(--ease) 1.7s both;
+}
+
+@keyframes hst-cursor {
+  from {
+    opacity: 0;
+    transform: translate(-9rem, -5rem);
+  }
+  15% {
+    opacity: 1;
+  }
+}
+
+@keyframes hst-click {
+  50% {
+    transform: scale(0.82);
+  }
+}
+
+@keyframes hst-press {
+  from {
+    background: var(--ink);
+  }
+  35% {
+    transform: scale(0.96);
+  }
+}
+
+/* ---------- 2. check ---------- */
+
+.sc {
+  display: grid;
+  gap: clamp(0.6rem, 1.8vh, 0.9rem);
+  width: min(100%, 27rem);
+}
+
+.sc__list {
+  display: grid;
+  gap: clamp(0.4rem, 1.1vh, 0.55rem);
+}
+
+.sc__row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: clamp(0.55rem, 1.5vh, 0.75rem) 0.9rem;
+  background: var(--sheet);
+  border: 1px solid var(--green-soft);
+  border-radius: var(--r-md);
+  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.sc__row:nth-child(1) {
+  --d: 0.25s;
+}
+
+.sc__row:nth-child(2) {
+  --d: 0.8s;
+}
+
+.sc__row:nth-child(3) {
+  --d: 1.35s;
+}
+
+.sc__fee {
+  display: grid;
+  gap: 0.15rem;
+  padding: clamp(0.75rem, 2vh, 1rem) 1rem;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--lift);
+}
+
+.sc__fee > p:first-child {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+}
+
+.sc__wire {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-top: 0.45rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--t-small);
+}
+
+.sc__wire span {
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--ink-3);
+}
+
+.sc__wire strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sc__pct {
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+
+.is-play .sc__row {
+  animation: hst-row 0.5s var(--ease) var(--d) both;
+}
+
+.is-play .sc__row .hst-tick circle {
+  animation: hst-tick-fill 0.4s var(--ease) var(--d) both;
+}
+
+.is-play .sc__row .hst-tick path {
+  animation: hst-draw 0.45s var(--ease) calc(var(--d) + 0.1s) both;
+}
+
+.is-play .sc__fee {
+  animation: hst-rise 0.6s var(--ease) 2s both;
+}
+
+@keyframes hst-row {
+  from {
+    opacity: 0.45;
+    border-color: var(--line);
+  }
+}
+
+@keyframes hst-tick-fill {
+  from {
+    fill: var(--panel-deep);
+  }
+}
+
+/* ---------- 3. send ---------- */
+
+.ss {
+  display: grid;
+  gap: clamp(0.75rem, 2vh, 1.1rem);
+  width: 100%;
+}
+
+.ss__track {
+  --gap: clamp(0.75rem, 2vw, 1.5rem);
+  --pad: clamp(0.75rem, 1.4vw, 1rem);
+  --badge: clamp(2.75rem, 2rem + 1.8vw, 3.5rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+/* the line runs from the centre of the first badge to the centre of the last */
+.ss__line {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--pad) + 1px + var(--badge) / 2 - 1px);
+  left: calc((100% - 2 * var(--gap)) / 6);
+  right: calc((100% - 2 * var(--gap)) / 6);
+  height: 2px;
+  background: var(--line-strong);
+}
+
+.ss__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--green);
+  transform-origin: left center;
+}
+
+.ss__mover {
+  position: absolute;
+  inset: 0;
+}
+
+.ss__dot {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--green);
+  border: 2px solid var(--sheet);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+
+.ss__tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: var(--pad);
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  text-align: center;
+}
+
+.ss__badge {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--badge);
+  height: var(--badge);
+  border-radius: 50%;
+  background: var(--green-tint);
+  color: var(--green);
+  font-size: clamp(1.1rem, 0.9rem + 0.6vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.ss__badge--word {
+  font-size: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
+  letter-spacing: 0.01em;
+}
+
+.ss__text {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  opacity: 0.55;
+}
+
+.ss__text strong {
+  font-size: clamp(0.875rem, 0.85rem + 0.15vw, 0.9688rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.ss__amount {
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ss__sub {
+  font-size: var(--t-label);
+  line-height: 1.35;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* the last tile rests lit; the first two rest passed */
+.ss__tile--3 {
+  background: var(--green-wash);
+  border-color: var(--green-soft);
+}
+
+.ss__tile--3 .ss__badge {
+  background: var(--green);
+  color: var(--paper);
+}
+
+.ss__tile--3 .ss__text {
+  opacity: 1;
+}
+
+.ss__arrived {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--green);
+  text-align: center;
+}
+
+.ss__arrived .hst-tick {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* the dot leaves at 0.25s, rests in the middle at about 1.25s and arrives at about 2.45s */
+.is-play .ss__mover {
+  animation: hst-move-x 2.2s var(--ease-travel) 0.25s both;
+}
+
+.is-play .ss__dot {
+  animation: hst-dot 2.2s linear 0.25s both;
+}
+
+.is-play .ss__fill {
+  animation: hst-fill-x 2.2s var(--ease-travel) 0.25s both;
+}
+
+.ss__tile--1 {
+  --on: 0.1s;
+  --off: 1.3s;
+}
+
+.ss__tile--2 {
+  --on: 1.2s;
+  --off: 2.5s;
+}
+
+.ss__tile--3 {
+  --on: 2.4s;
+}
+
+.is-play .ss__tile--1,
+.is-play .ss__tile--2 {
+  animation:
+    hst-tile-on 0.4s var(--ease) var(--on) both,
+    hst-tile-off 0.5s var(--ease) var(--off) forwards;
+}
+
+.is-play .ss__tile--1 .ss__badge,
+.is-play .ss__tile--2 .ss__badge {
+  animation:
+    hst-badge-on 0.4s var(--ease) var(--on) both,
+    hst-badge-off 0.5s var(--ease) var(--off) forwards;
+}
+
+.is-play .ss__tile--1 .ss__text,
+.is-play .ss__tile--2 .ss__text {
+  animation: hst-text-off 0.5s var(--ease) var(--off) both;
+}
+
+.is-play .ss__tile--3 {
+  animation: hst-tile-on 0.4s var(--ease) var(--on) both;
+}
+
+.is-play .ss__tile--3 .ss__badge {
+  animation: hst-badge-on 0.4s var(--ease) var(--on) both;
+}
+
+.is-play .ss__tile--3 .ss__text {
+  animation: hst-text-on 0.4s var(--ease) var(--on) both;
+}
+
+.is-play .ss__arrived {
+  animation: hst-rise 0.5s var(--ease) 2.65s both;
+}
+
+@keyframes hst-move-x {
+  0% {
+    transform: translateX(0);
+  }
+  45%,
+  55% {
+    transform: translateX(50%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes hst-fill-x {
+  0% {
+    transform: scaleX(0);
+  }
+  45%,
+  55% {
+    transform: scaleX(0.5);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hst-move-y {
+  0% {
+    transform: translateY(0);
+  }
+  45%,
+  55% {
+    transform: translateY(50%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes hst-fill-y {
+  0% {
+    transform: scaleY(0);
+  }
+  45%,
+  55% {
+    transform: scaleY(0.5);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes hst-dot {
+  0% {
+    opacity: 0;
+  }
+  6%,
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes hst-tile-on {
+  from {
+    background: var(--sheet);
+    border-color: var(--line);
+  }
+  to {
+    background: var(--green-wash);
+    border-color: var(--green-soft);
+  }
+}
+
+@keyframes hst-tile-off {
+  from {
+    background: var(--green-wash);
+    border-color: var(--green-soft);
+  }
+  to {
+    background: var(--sheet);
+    border-color: var(--line);
+  }
+}
+
+@keyframes hst-badge-on {
+  from {
+    background: var(--panel-deep);
+    color: var(--ink-2);
+  }
+  to {
+    background: var(--green);
+    color: var(--paper);
+  }
+}
+
+@keyframes hst-badge-off {
+  from {
+    background: var(--green);
+    color: var(--paper);
+  }
+  to {
+    background: var(--green-tint);
+    color: var(--green);
+  }
+}
+
+@keyframes hst-text-on {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hst-text-off {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.55;
+  }
+}
+
+/* ---------- 4. record ---------- */
+
+.sr {
+  width: min(100%, 29rem);
+  padding: clamp(1rem, 2.2vw, 1.4rem);
+}
+
+.sr__bill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.1rem 0.75rem;
+  margin-top: clamp(0.45rem, 1.2vh, 0.7rem);
+}
+
+.sr__name {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.sr__amount {
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.sr__journal {
+  margin-top: clamp(0.7rem, 2vh, 1.1rem);
+}
+
+.sr__line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem 6.5rem;
+  gap: 0.75rem;
+  padding-block: clamp(0.4rem, 1.2vh, 0.55rem);
+  font-size: var(--t-small);
+  line-height: 1.35;
+}
+
+.sr__line > span:nth-child(n + 2) {
+  text-align: right;
+}
+
+.sr__line--head {
+  padding-top: 0;
+  font-size: var(--t-label);
+  color: var(--ink-3);
+}
+
+.sr__line--entry {
+  border-top: 1px solid var(--line);
+}
+
+.sr__line--entry > span:nth-child(n + 2) {
+  font-weight: 500;
+}
+
+.sr__ref {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: clamp(0.45rem, 1.3vh, 0.65rem);
+  border-top: 1px solid var(--ink);
+  font-size: var(--t-small);
+}
+
+.sr__ref > span:first-child {
+  color: var(--ink-2);
+}
+
+.sr__ref > span:last-child {
+  font-weight: 600;
+}
+
+.sr__chip-before {
+  opacity: 0;
+}
+
+.is-play .sr__chip-before {
+  animation: hst-out 0.3s var(--ease) 0.35s both;
+}
+
+.is-play .sr__chip-after {
+  animation: hst-pop 0.45s var(--ease) 0.4s both;
+}
+
+.is-play .sr__line--entry {
+  animation: hst-rise 0.45s var(--ease) both;
+}
+
+.is-play .sr__line--entry:nth-child(2) {
+  animation-delay: 0.85s;
+}
+
+.is-play .sr__line--entry:nth-child(3) {
+  animation-delay: 1.25s;
+}
+
+.is-play .sr__line--entry:nth-child(4) {
+  animation-delay: 1.65s;
+}
+
+.is-play .sr__ref {
+  animation: hst-rise 0.5s var(--ease) 2.1s both;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 600px) {
+  .hst__tabs {
+    padding-inline: 0.25rem;
+  }
+
+  .hst__tab {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding: 0.7rem 0.5rem 0.8rem;
+    font-size: 0.875rem;
+  }
+
+  .hst__bar {
+    left: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .hst__view {
+    height: 27rem;
+  }
+
+  /* the tiles stack and the line runs down through their badges */
+  .ss__track {
+    --badge: 2.75rem;
+    grid-template-columns: 1fr;
+    grid-auto-rows: 1fr;
+  }
+
+  .ss__line {
+    top: calc((100% - 2 * var(--gap)) / 6);
+    bottom: calc((100% - 2 * var(--gap)) / 6);
+    left: calc(var(--pad) + 1px + var(--badge) / 2 - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .ss__fill {
+    transform-origin: center top;
+  }
+
+  .ss__dot {
+    left: 50%;
+    top: 0;
+  }
+
+  .is-play .ss__mover {
+    animation-name: hst-move-y;
+  }
+
+  .is-play .ss__fill {
+    animation-name: hst-fill-y;
+  }
+
+  .ss__tile {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.85rem;
+    text-align: left;
+  }
+
+  .sr__line {
+    grid-template-columns: minmax(0, 1fr) 5.25rem 5.25rem;
+    gap: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hst *,
+  .hst *::before,
+  .hst *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- the flowing band background ---------- */
+
+/* the hero slides up under the nav so the band can run behind it */
+.hero--flow {
+  margin-top: calc(-1 * var(--header-h));
+  padding-top: var(--header-h);
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.hero-flow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* fills the hero and fades softly into the page at the bottom */
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+  opacity: 0;
+  animation: hero-flow-in 1.4s var(--ease) 0.1s forwards;
+}
+
+@keyframes hero-flow-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* the band replaces the dots and the drifting light */
+.hero--flow::before,
+.hero--flow::after,
+.hero--flow .hero__glow {
+  display: none;
+}
+
+/* ---------- the background switch ---------- */
+
+/* lives in the hero's lower-left corner and scrolls away with it */
+.ground-switch {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.08);
+  font-size: 0.8125rem;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.ground-switch__label {
+  padding-inline: 0.6rem 0.35rem;
+  color: var(--ink-3);
+}
+
+.ground-switch button {
+  padding: 0.4rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.ground-switch button.is-on {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.ground-switch button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-flow {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* on phones the hero runs taller than the screen, so the switch gets its own room below
+   the demo instead of sitting on its caption */
+@media (max-width: 600px) {
+  .hero--steps {
+    padding-bottom: 4.5rem;
+  }
+
+  .ground-switch {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

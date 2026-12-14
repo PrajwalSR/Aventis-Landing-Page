@@ -1,0 +1,450 @@
+/* Wire race: the same invoice sent by bank wire and by Aventis. */
+
+.race {
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* ---------- controls: corridor switch and send button ---------- */
+
+.race-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.race-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 3px;
+  min-width: 0;
+  border: 1px solid var(--bond-line);
+  border-radius: var(--r-control);
+  background: var(--bond-deep);
+}
+
+.race-switch-option {
+  position: relative;
+  flex: 1 1 auto;
+  cursor: pointer;
+}
+
+.race-switch-option > span {
+  display: block;
+  padding: 0.6rem 0.9rem;
+  border-radius: calc(var(--r-control) - 2px);
+  font-size: var(--t-sm);
+  font-weight: 560;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  transition:
+    background-color 0.18s var(--ease-out),
+    color 0.18s var(--ease-out);
+}
+
+.race-switch-option:hover > span {
+  color: var(--ink);
+}
+
+.race-switch-option > input:checked + span {
+  background: var(--ink);
+  color: var(--bond);
+}
+
+.race-switch-option > input:focus-visible + span {
+  outline: 2px solid var(--beacon);
+  outline-offset: 2px;
+}
+
+.race-send[aria-disabled='true'] {
+  cursor: default;
+  background: var(--bond-deep);
+  border-color: var(--bond-line);
+  color: var(--ink-soft);
+}
+
+.race-send[aria-disabled='true'],
+.race-send[aria-disabled='true']:hover,
+.race-send[aria-disabled='true']:active {
+  transform: none;
+}
+
+.race-send[aria-disabled='true']::after {
+  display: none;
+}
+
+/* ---------- route panels ---------- */
+
+.race-route {
+  padding: 0.8rem clamp(1rem, 0.7rem + 1vw, 1.5rem) 0.9rem;
+  border: 1px solid var(--bond-line);
+  border-radius: var(--r-sheet);
+  background: var(--bond);
+}
+
+.race-route--aventis {
+  background: var(--prussian);
+  border-color: var(--prussian);
+  color: var(--mist);
+}
+
+/* keep the panel's content above the pointer glow (see styles/motion.css) */
+.race-route > * {
+  position: relative;
+  z-index: 1;
+}
+
+.race-route-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.race-route-name {
+  font-size: 1.125rem;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+}
+
+/* time and cost for the route, updated live while the payment travels */
+.race-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.75rem;
+}
+
+.race-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.race-stat dt {
+  font-size: var(--t-xs);
+  color: var(--ink-soft);
+}
+
+.race-stat dd {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* fixed widths so the figures don't push each other around as they change */
+.race-stat--time dd {
+  min-width: 12.5rem;
+}
+
+.race-stat--fee dd {
+  min-width: 7.25rem;
+}
+
+/* "Fees" becomes "Fees so far" while sending; keep the column from shifting */
+.race-stat--fee dt {
+  min-width: 4.6rem;
+  text-align: right;
+}
+
+.race-stat dd.is-landed {
+  font-weight: 620;
+}
+
+.race-route--aventis .race-stat dt {
+  color: var(--haze);
+}
+
+.race-route--aventis .race-stat dd {
+  color: var(--beacon);
+}
+
+/* ---------- track: rail, fill, marker, nodes ---------- */
+
+.race-track {
+  --dot: 12px;
+  position: relative;
+}
+
+.race-line {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--dot) / 2 - 1px);
+  left: calc(50% / var(--n));
+  right: calc(50% / var(--n));
+  height: 2px;
+  background: color-mix(in srgb, var(--legacy) 45%, transparent);
+}
+
+.race-fill {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(var(--p));
+  transform-origin: left center;
+  background: var(--legacy-deep);
+}
+
+.race-route--aventis .race-line:not(.race-line--overlay) {
+  background: var(--prussian-lift);
+}
+
+.race-route--aventis .race-fill {
+  background: var(--beacon);
+}
+
+.race-line--overlay {
+  z-index: 2;
+  background: none;
+  pointer-events: none;
+}
+
+.race-marker {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--p) * 100%);
+  width: 14px;
+  height: 18px;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  background: var(--bond);
+  border: 2px solid var(--legacy-deep);
+}
+
+/* the invoice: two ruled lines */
+.race-marker::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 3px;
+  height: 5px;
+  border-top: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  color: var(--legacy-deep);
+}
+
+.race-route--aventis .race-marker {
+  background: var(--beacon);
+  border-color: var(--beacon);
+}
+
+.race-route--aventis .race-marker::before {
+  color: var(--ink);
+}
+
+.race-nodes {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+}
+
+.race-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding-inline: 0.5rem;
+  text-align: center;
+  border-radius: var(--r-control);
+}
+
+.race-dot {
+  width: var(--dot);
+  height: var(--dot);
+  margin-bottom: 0.4rem;
+  border-radius: 50%;
+  border: 2px solid var(--legacy);
+  background: var(--bond);
+  transition:
+    background-color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+
+.race-node.is-reached .race-dot {
+  border-color: var(--legacy-deep);
+  background: var(--legacy-deep);
+}
+
+.race-route--aventis .race-dot {
+  border-color: var(--haze);
+  background: var(--prussian);
+}
+
+.race-route--aventis .race-node.is-reached .race-dot {
+  border-color: var(--beacon);
+  background: var(--beacon);
+}
+
+.race-node-name {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.race-fee {
+  display: block;
+  line-height: 1.35;
+}
+
+.race-fee-label {
+  font-size: var(--t-xs);
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+.race-route--aventis .race-fee-label {
+  color: var(--haze);
+}
+
+.race-fee-amount {
+  font-size: var(--t-base);
+  font-weight: 560;
+  color: var(--ink);
+}
+
+.race-route--aventis .race-fee-amount {
+  color: var(--beacon);
+}
+
+/* while sending, fees the payment hasn't reached yet sit back until their bank takes them */
+.race-route--wire .race-fee {
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.race-route--wire .race-node.is-pending .race-fee {
+  opacity: 0.35;
+}
+
+/* ---------- results ---------- */
+
+.race-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--bond-line);
+  border-radius: var(--r-sheet);
+}
+
+.race-result {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  padding: 0.65rem clamp(1rem, 0.7rem + 1vw, 1.5rem) 0.7rem;
+}
+
+.race-result + .race-result {
+  border-left: 1px solid var(--bond-line);
+}
+
+.race-result dt {
+  grid-column: 1 / -1;
+  font-size: var(--t-xs);
+  font-weight: 600;
+}
+
+.race-result-figure {
+  font-size: var(--t-lg);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.race-result--keep .race-result-figure {
+  color: var(--beacon-deep);
+}
+
+.race-result-sub {
+  font-size: var(--t-xs);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.race-footnote {
+  margin-top: 0.85rem;
+  max-width: 62rem;
+  font-size: var(--t-xs);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- narrow screens: tracks run downward ---------- */
+
+@media (max-width: 760px) {
+  .race-controls,
+  .race-switch,
+  .race-send {
+    width: 100%;
+  }
+
+  .race-stat--time dd,
+  .race-stat--fee dd,
+  .race-stat--fee dt {
+    min-width: 0;
+    text-align: left;
+  }
+
+  .race-line {
+    top: calc(var(--dot) / 2);
+    bottom: calc(100% / var(--n) - var(--dot) / 2);
+    left: calc(var(--dot) / 2 - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .race-fill {
+    transform: scaleY(var(--p));
+    transform-origin: center top;
+  }
+
+  .race-marker {
+    top: calc(var(--p) * 100%);
+    left: 50%;
+  }
+
+  .race-nodes {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+  }
+
+  .race-node {
+    position: relative;
+    align-items: flex-start;
+    padding: 0 0 0.9rem calc(var(--dot) + 0.9rem);
+    text-align: left;
+  }
+
+  .race-dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+  }
+
+  .race-node-name {
+    /* centre the first line of the name on the dot */
+    margin-top: calc(var(--dot) / 2 - 0.65em);
+  }
+
+  .race-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .race-result + .race-result {
+    border-left: 0;
+    border-top: 1px solid var(--bond-line);
+  }
+}
+
+@media (max-width: 400px) {
+  .race-switch-option > span {
+    padding-inline: 0.6rem;
+    white-space: normal;
+  }
+}

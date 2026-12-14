@@ -1,0 +1,190 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* biome-ignore lint/suspicious/noDuplicateProperties: 100vh is the fallback for browsers without svh units */
+  min-height: 100svh;
+  padding-top: 4.5rem;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--prussian) 0%,
+    var(--prussian) 62%,
+    var(--prussian-deep) 100%
+  );
+  color: var(--mist);
+}
+
+/* the planet sits to the right and runs off the edge of the page */
+.hero__globe {
+  position: absolute;
+  top: 50%;
+  right: clamp(-16rem, -11vw, -4rem);
+  width: min(66vw, 62rem);
+  aspect-ratio: 1;
+  transform: translateY(-53%);
+  /* fade the planet out where the headline sits */
+  -webkit-mask-image: linear-gradient(to right, transparent 2%, #000 34%);
+  mask-image: linear-gradient(to right, transparent 2%, #000 34%);
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 1;
+  margin-block: auto;
+  padding-block: clamp(2rem, 6vh, 5rem) clamp(1.5rem, 4vh, 3rem);
+  pointer-events: none;
+}
+
+.hero__copy > * {
+  pointer-events: auto;
+}
+
+.hero__copy h1 {
+  max-width: 10.5em;
+}
+
+.hero__lede {
+  margin-top: 1.6rem;
+  max-width: 31rem;
+  font-size: var(--t-md);
+  line-height: 1.45;
+  color: var(--haze);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.2rem;
+}
+
+/* ---------- motion ---------- */
+
+/* a slow drifting glow behind the planet */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -18vw;
+  right: -12vw;
+  width: 70vw;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgba(46, 124, 214, 0.32), transparent 72%);
+  filter: blur(30px);
+  pointer-events: none;
+  animation: hero-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes hero-drift {
+  from {
+    transform: translate3d(-4%, 3%, 0) scale(0.95);
+  }
+  to {
+    transform: translate3d(5%, -4%, 0) scale(1.08);
+  }
+}
+
+.hero__word {
+  display: inline-block;
+  animation: hero-word 1s var(--ease-spring) both;
+  animation-delay: calc(var(--i) * 60ms + 200ms);
+}
+
+@keyframes hero-word {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.55em, 0);
+    filter: blur(14px);
+  }
+}
+
+.hero__lede {
+  animation: hero-rise 1s var(--ease-out) 0.85s both;
+}
+
+.hero__actions {
+  animation: hero-rise 1s var(--ease-out) 1s both;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.25rem, 0);
+    filter: blur(8px);
+  }
+}
+
+.hero__globe {
+  animation: hero-globe 2s var(--ease-out) 0.15s both;
+}
+
+@keyframes hero-globe {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+/* as you scroll away, the copy lifts and fades and the planet sinks a little */
+@media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+  @supports (animation-timeline: scroll()) {
+    .hero__copy {
+      animation: hero-leave linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80vh;
+    }
+
+    @keyframes hero-leave {
+      to {
+        opacity: 0;
+        transform: translate3d(0, -5rem, 0);
+        filter: blur(8px);
+      }
+    }
+
+    .hero__globe {
+      animation:
+        hero-globe 2s var(--ease-out) 0.15s both,
+        hero-sink linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range:
+        normal,
+        0 100vh;
+    }
+
+    @keyframes hero-sink {
+      to {
+        translate: 0 9rem;
+      }
+    }
+  }
+}
+
+/* ---------- narrower screens ---------- */
+
+@media (max-width: 860px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero__copy {
+    margin-block: 0;
+    padding-top: 2.5rem;
+    padding-bottom: 0;
+  }
+
+  /* the globe drops into the flow, under the copy */
+  .hero__globe {
+    position: relative;
+    top: auto;
+    right: auto;
+    order: 1;
+    align-self: center;
+    width: min(118vw, 36rem);
+    margin-block: -1.5rem -1rem;
+    transform: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}

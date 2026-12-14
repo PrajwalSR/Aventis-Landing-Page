@@ -1,0 +1,72 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-h);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: transform 0.4s var(--ease);
+}
+
+.site-header--hidden:not(:has(:focus-visible)) {
+  transform: translateY(-100%);
+}
+
+.site-header .frame,
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.6vw, 2.5rem);
+  height: 100%;
+}
+
+.site-header nav {
+  margin-left: auto;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.site-header nav a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+}
+
+.site-header nav a:hover {
+  color: var(--green);
+}
+
+/* Keep the animated copy out of the link's accessible name. */
+.site-header .btn__label::after {
+  content: attr(data-label) / '';
+}
+
+@media (max-width: 540px) {
+  /* on phones the bar is the wordmark and the one button; the links would only crowd them */
+  .site-header nav {
+    display: none;
+  }
+
+  .site-header .frame {
+    gap: clamp(0.625rem, 3vw, 1rem);
+  }
+
+  .site-header .wordmark {
+    height: clamp(1.125rem, 5.4vw, 1.5rem);
+  }
+
+  .site-header .btn {
+    margin-left: auto;
+    padding-inline: clamp(0.5rem, 2.4vw, 0.75rem);
+    font-size: clamp(0.75rem, 3.25vw, 0.875rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
+}

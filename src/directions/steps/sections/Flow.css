@@ -1,0 +1,426 @@
+/*
+  How it works: a scroll-driven scene on black.
+  The section is tall; its stage sticks for one screen under the header while the visitor
+  scrolls the payment through its five stops. Colours come from the .section--ink swap.
+*/
+
+.section.flow3 {
+  padding-block: 0;
+}
+
+.flow3__track {
+  position: relative;
+  height: 300vh;
+}
+
+.flow3__stage {
+  /* pinned to the very top so no gap shows when the header slides away; the padding
+     keeps the content clear of the header when it is visible */
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding-top: var(--header-h);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.flow3__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5.5rem);
+  width: min(100%, var(--frame));
+  padding-block: clamp(0.75rem, 3vh, 2rem);
+}
+
+/* ---------- left: heading and the five stops ---------- */
+
+.flow3__head {
+  margin-bottom: clamp(1rem, 3.5vh, 2.25rem);
+}
+
+.flow3__title {
+  font-size: clamp(2rem, 1.1rem + 2.8vw, 3.75rem);
+  max-width: 12ch;
+}
+
+.flow3__stops {
+  display: grid;
+}
+
+.flow3__stop {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-items: baseline;
+  width: 100%;
+  padding: clamp(0.45rem, 1.25vh, 0.8rem) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-3);
+  text-align: left;
+  letter-spacing: inherit;
+  transition:
+    color 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+
+.flow3__stops li:last-child .flow3__stop {
+  border-bottom: 1px solid var(--line);
+}
+
+.flow3__stop:hover {
+  color: var(--ink-2);
+}
+
+.flow3__stop.is-now {
+  color: var(--ink);
+  border-top-color: var(--ink);
+}
+
+.flow3__n {
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+
+.flow3__stop-text {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.flow3__stop-title {
+  font-size: clamp(1.0625rem, 0.8rem + 0.85vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.flow3__stop-detail {
+  font-size: var(--t-label);
+  line-height: 1.35;
+  color: var(--ink-3);
+  transition: color 0.35s var(--ease);
+}
+
+.flow3__stop.is-now .flow3__stop-detail {
+  color: var(--ink-2);
+}
+
+/* ---------- right: the payment ---------- */
+
+.flow3__object {
+  justify-self: center;
+  width: min(100%, 34rem);
+}
+
+.flow3__coin {
+  --coin-quiet: color-mix(in srgb, var(--paper) 58%, var(--ink));
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 16 / 10;
+  max-height: calc((100svh - var(--header-h)) * 0.5);
+  padding: clamp(1.1rem, 2.4vw, 2rem);
+  border-radius: 28px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.flow3__coin-top,
+.flow3__coin-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--t-label);
+  line-height: 1.3;
+  color: var(--coin-quiet);
+}
+
+.flow3__coin-supplier {
+  text-align: right;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.flow3__coin-foot {
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--paper) 16%, var(--ink));
+}
+
+/* the faces sit in a window; the current one is in view, the others wait above or below */
+.flow3__faces {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.flow3__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: clamp(0.75rem, 2vh, 1.25rem);
+  transition:
+    transform 0.85s var(--ease),
+    opacity 0.55s var(--ease),
+    filter 0.55s var(--ease);
+}
+
+.flow3__face.is-past {
+  transform: translateY(-10%);
+  opacity: 0;
+  filter: blur(4px);
+}
+
+.flow3__face.is-next {
+  transform: translateY(55%);
+  opacity: 0;
+}
+
+.flow3__glyph {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(2.75rem, 4.4vw, 3.75rem);
+  aspect-ratio: 1;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.flow3__glyph--word {
+  font-size: 0.6875rem;
+  letter-spacing: 0;
+}
+
+.flow3__face-words {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.flow3__value {
+  font-size: clamp(2.5rem, 1rem + 4vw, 4.25rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.flow3__kind {
+  font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.0625rem);
+  color: var(--coin-quiet);
+}
+
+/* the line under the payment: five points, filled by scroll */
+.flow3__rail {
+  position: relative;
+  height: 10px;
+  margin: clamp(1.1rem, 3vh, 1.75rem) 5px 0;
+}
+
+.flow3__rail::before,
+.flow3__rail-fill {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  margin-top: -0.5px;
+  background: var(--line-strong);
+}
+
+.flow3__rail-fill {
+  height: 2px;
+  margin-top: -1px;
+  background: var(--ink);
+  transform: scaleX(var(--fill, 0));
+  transform-origin: left center;
+}
+
+.flow3__dot {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * 25%);
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper);
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.flow3__dot.is-on {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.flow3__dot.is-now {
+  transform: scale(1.5);
+}
+
+.flow3__holder {
+  min-height: 2.6em;
+  margin-top: clamp(1rem, 2.6vh, 1.5rem);
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+  animation: flow3-say 0.75s var(--ease) both;
+}
+
+@keyframes flow3-say {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+}
+
+/* ---------- narrow screens: a stacked list ---------- */
+
+.flow3__stack {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .section.flow3 {
+    padding-block: var(--section-y);
+  }
+
+  .flow3__track {
+    height: auto;
+  }
+
+  .flow3__stage {
+    position: static;
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  .flow3__grid {
+    display: block;
+    padding-block: 0;
+  }
+
+  .flow3__stops,
+  .flow3__object {
+    display: none;
+  }
+
+  .flow3__stack {
+    display: grid;
+  }
+
+  .flow3__item {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: baseline;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .flow3__item:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .flow3__item-body {
+    display: grid;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+
+  .flow3__item-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .flow3__item-detail {
+    font-size: var(--t-small);
+    color: var(--ink-2);
+  }
+
+  .flow3__chip {
+    --coin-quiet: color-mix(in srgb, var(--paper) 58%, var(--ink));
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    justify-self: start;
+    max-width: 100%;
+    margin-top: 0.6rem;
+    padding: 0.65rem 1.1rem 0.65rem 0.65rem;
+    border-radius: 18px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .flow3__glyph--sm {
+    width: 2.5rem;
+    font-size: 1.125rem;
+  }
+
+  .flow3__glyph--sm.flow3__glyph--word {
+    font-size: 0.625rem;
+  }
+
+  .flow3__chip-words {
+    display: grid;
+    min-width: 0;
+  }
+
+  .flow3__chip-value {
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .flow3__chip-kind {
+    font-size: var(--t-label);
+    color: var(--coin-quiet);
+  }
+
+  .flow3__item-holder {
+    margin-top: 0.5rem;
+    font-size: var(--t-small);
+    color: var(--ink);
+  }
+}
+
+/* ---------- reduced motion: faces swap without travelling ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .flow3__face,
+  .flow3__stop,
+  .flow3__stop-detail,
+  .flow3__dot {
+    transition: none;
+  }
+
+  .flow3__face.is-past,
+  .flow3__face.is-next {
+    transform: none;
+  }
+
+  .flow3__holder {
+    animation: none;
+  }
+}
+
+.flow3__object.is-still .flow3__face {
+  transition: none;
+}

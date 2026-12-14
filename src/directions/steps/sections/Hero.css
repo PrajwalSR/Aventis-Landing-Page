@@ -1,0 +1,262 @@
+.hero__frame {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--header-h));
+  padding-block: clamp(1.25rem, 3.5vh, 2.5rem) clamp(0.75rem, 2vh, 1.5rem);
+}
+
+/* each word drifts up and comes into focus when the page loads */
+.hero__word-clip {
+  display: inline-block;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.hero__word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.14em);
+  filter: blur(4px);
+  animation: hero-rise 1.25s var(--ease) forwards;
+  animation-delay: calc(80ms + var(--i) * 38ms);
+}
+
+@keyframes hero-rise {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.hero__lede,
+.hero__actions,
+.hero__stage {
+  opacity: 0;
+  transform: translateY(8px);
+  filter: blur(2px);
+  animation: hero-fade 1s var(--ease) forwards;
+}
+
+.hero__lede {
+  animation-delay: 0.38s;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  animation-delay: 0.48s;
+}
+
+@keyframes hero-fade {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+/* ---------- the stage ---------- */
+
+.hero__stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: clamp(0.75rem, 2.4vh, 2.25rem);
+  animation-delay: 0.3s;
+}
+
+/* ---------- smaller screens ---------- */
+
+/* a laptop-sized window: keep the whole stage on one screen */
+@media (max-width: 1180px) {
+  .hero__lede {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__word,
+  .hero__lede,
+  .hero__actions,
+  .hero__stage {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* ---------- copy on the left, the demo on the right ---------- */
+
+.hero__split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: var(--gutter);
+}
+
+.hero__copy {
+  display: grid;
+  gap: clamp(0.9rem, 2.4vh, 1.5rem);
+}
+
+.hero__title--split {
+  font-size: clamp(2rem, 0.5rem + 3.3vw, 3.6rem);
+}
+
+.hero__split .hero__stage {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .hero__frame {
+    min-height: 0;
+  }
+
+  .hero__split {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* ---------- light ground for the hero ---------- */
+
+.hero--steps {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #f2f2f2 0%, #f7f7f7 55%, var(--paper) 100%);
+}
+
+/* a dot grid that drifts slowly, with a brighter patch wandering across it */
+.hero--steps::before,
+.hero--steps::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: 22px 22px;
+  pointer-events: none;
+  animation: hero-dots-drift 9s linear infinite;
+}
+
+/* the whole grid, light, fading toward the edges */
+.hero--steps::before {
+  background-image: radial-gradient(circle at center, rgb(0 0 0 / 0.16) 1px, transparent 1.5px);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 65% 45%, #000 0%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 70% at 65% 45%, #000 0%, transparent 80%);
+}
+
+/* the same grid, darker, seen only through a soft spot that wanders */
+.hero--steps::after {
+  background-image: radial-gradient(circle at center, rgb(0 0 0 / 0.42) 1.1px, transparent 1.6px);
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 0%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 0%, transparent 100%);
+  -webkit-mask-size: 520px 520px;
+  mask-size: 520px 520px;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation:
+    hero-dots-drift 9s linear infinite,
+    hero-dots-wander 22s ease-in-out infinite alternate;
+}
+
+/* one grid cell per loop, so the drift is seamless */
+@keyframes hero-dots-drift {
+  to {
+    background-position: 22px 22px;
+  }
+}
+
+@keyframes hero-dots-wander {
+  0% {
+    -webkit-mask-position: 85% 15%;
+    mask-position: 85% 15%;
+  }
+  50% {
+    -webkit-mask-position: 45% 80%;
+    mask-position: 45% 80%;
+  }
+  100% {
+    -webkit-mask-position: 5% 30%;
+    mask-position: 5% 30%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--steps::before,
+  .hero--steps::after {
+    animation: none;
+  }
+}
+
+/* ---------- soft light drifting behind the hero ---------- */
+
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* a pool of light, and a faint shade, each drifting on its own slow loop */
+.hero__glow::before,
+.hero__glow::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(48px);
+  will-change: transform;
+}
+
+.hero__glow::before {
+  top: -25%;
+  left: 38%;
+  width: min(70vw, 1000px);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    #fff 0%,
+    rgb(255 255 255 / 0.8) 35%,
+    rgb(255 255 255 / 0) 70%
+  );
+  animation: hero-glow-a 28s ease-in-out infinite alternate;
+}
+
+.hero__glow::after {
+  top: 30%;
+  left: -12%;
+  width: min(55vw, 800px);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    rgb(0 0 0 / 0.075) 0%,
+    rgb(0 0 0 / 0.035) 40%,
+    rgb(0 0 0 / 0) 70%
+  );
+  animation: hero-glow-b 34s ease-in-out infinite alternate;
+}
+
+@keyframes hero-glow-a {
+  to {
+    transform: translate(-22vw, 18vh) scale(1.12);
+  }
+}
+
+@keyframes hero-glow-b {
+  to {
+    transform: translate(26vw, -14vh) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__glow::before,
+  .hero__glow::after {
+    animation: none;
+  }
+}

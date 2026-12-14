@@ -1,0 +1,576 @@
+/* ---------- security ---------- */
+
+.sec__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.sec__head > p {
+  margin-top: 1.1rem;
+  max-width: 28rem;
+  font-size: var(--t-md);
+  line-height: 1.45;
+  color: var(--haze);
+}
+
+.sec__item {
+  display: grid;
+  grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr);
+  gap: 0.35rem 1.75rem;
+  padding-block: 0.65rem;
+  border-top: 1px solid var(--prussian-line);
+}
+
+.sec__item:last-child {
+  border-bottom: 1px solid var(--prussian-line);
+}
+
+.sec__item dt {
+  font-weight: 600;
+  color: var(--mist);
+}
+
+.sec__item dd {
+  color: var(--haze);
+}
+
+.sec__partners {
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.sec__partners h3 {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--mist);
+}
+
+.sec__partners ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 0.9rem;
+  border: 1px solid var(--prussian-line);
+  border-radius: var(--r-sheet);
+}
+
+.sec__partners li {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  position: relative;
+  z-index: 1;
+  padding: 0.85rem 1.25rem 0.95rem;
+  border-left: 1px solid var(--prussian-line);
+  transition: background-color 0.35s var(--ease-out);
+}
+
+.sec__partners li:first-child {
+  border-left: 0;
+}
+
+.sec__partner-name {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--mist);
+}
+
+.sec__partners li:hover {
+  background-color: rgba(157, 180, 204, 0.06);
+}
+
+.sec__partner-role {
+  font-size: var(--t-sm);
+  color: var(--beacon);
+}
+
+.sec__partner-detail {
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  color: var(--haze);
+}
+
+/* ---------- integrations ---------- */
+
+.integ__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.integ__systems li {
+  position: relative;
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--bond-line);
+  transition:
+    padding-left 0.45s var(--ease-spring),
+    color 0.25s var(--ease-out);
+  font-size: var(--t-lg);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.integ__systems li:last-child {
+  border-bottom: 1px solid var(--bond-line);
+}
+
+/* a marker slides in and the name steps aside on hover */
+.integ__systems li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.9rem;
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--beacon-deep);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.integ__systems li:hover {
+  padding-left: 1.6rem;
+}
+
+.integ__systems li:hover::before {
+  transform: scaleX(1);
+}
+
+.integ__sync {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.integ__sync h3 {
+  font-size: var(--t-base);
+  font-weight: 600;
+}
+
+.integ__sync ul {
+  margin-top: 0.6rem;
+}
+
+.integ__sync li {
+  position: relative;
+  padding: 0.5rem 0 0.5rem 1.4rem;
+  color: var(--ink-soft);
+}
+
+.integ__sync li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.15rem;
+  width: 0.7rem;
+  height: 2px;
+  background: var(--beacon-deep);
+}
+
+/* ---------- questions ---------- */
+
+.band.faq {
+  padding-top: 0;
+}
+
+.faq__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding-top: var(--band-y);
+  border-top: 1px solid var(--bond-line);
+}
+
+.faq__list details {
+  border-top: 1px solid var(--bond-line);
+}
+
+.faq__list details:last-child {
+  border-bottom: 1px solid var(--bond-line);
+}
+
+.faq__list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+  font-size: var(--t-md);
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.25s var(--ease-out);
+}
+
+.faq__list summary:hover {
+  color: var(--beacon-deep);
+}
+
+/* the answer eases open */
+.faq__list details[open] > p {
+  animation: faq-open 0.5s var(--ease-out);
+}
+
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -0.5rem, 0);
+  }
+}
+
+@supports selector(::details-content) {
+  .faq__list {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq__list details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.45s var(--ease-out),
+      content-visibility 0.45s allow-discrete;
+  }
+
+  .faq__list details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+.faq__list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__sign {
+  position: relative;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.faq__sign::before,
+.faq__sign::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  margin-top: -1px;
+  background: currentColor;
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.faq__sign::after {
+  transform: rotate(90deg);
+}
+
+details[open] .faq__sign::after {
+  transform: rotate(0deg);
+}
+
+.faq__list details > p {
+  max-width: 38rem;
+  padding-bottom: 1.5rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- demo ---------- */
+
+.demo__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.demo__layout header > p {
+  margin-top: 1.1rem;
+  max-width: 28rem;
+  font-size: var(--t-md);
+  line-height: 1.45;
+  color: var(--haze);
+}
+
+.demo__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+}
+
+.demo__form label > span {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: var(--t-sm);
+  color: var(--haze);
+}
+
+.demo__form input,
+.demo__form select {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid rgba(157, 180, 204, 0.4);
+  border-radius: var(--r-control);
+  background-color: var(--prussian-deep);
+  color: var(--mist);
+  transition:
+    border-color 0.25s var(--ease-out),
+    background-color 0.25s var(--ease-out);
+}
+
+/* the browser's own arrow sits hard against the edge, so draw one with room around it */
+.demo__form select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 3rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%239db4cc' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.1rem center;
+  background-size: 0.75rem auto;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.demo__form input:hover,
+.demo__form select:hover {
+  border-color: var(--haze);
+}
+
+.demo__form input:focus-visible,
+.demo__form select:focus-visible {
+  outline: none;
+  border-color: var(--mist);
+  background-color: #081c33;
+}
+
+.demo__wide {
+  grid-column: 1 / -1;
+}
+
+.demo__submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.demo__submit p {
+  flex: 1 1 16rem;
+  font-size: var(--t-sm);
+  color: var(--haze);
+}
+
+/* ---------- footer ---------- */
+
+.foot {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(2.75rem, 2rem + 2.5vw, 4.25rem);
+  background: var(--prussian-deep);
+  color: var(--haze);
+  border-top: 1px solid var(--prussian-line);
+  font-size: var(--t-sm);
+}
+
+.foot__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) repeat(3, minmax(0, 1fr));
+  gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+}
+
+.foot__brand .wordmark {
+  height: 2.1rem;
+  color: var(--mist);
+}
+
+.foot__brand p {
+  margin-top: 1.1rem;
+  max-width: 21rem;
+  font-size: var(--t-base);
+  line-height: 1.5;
+}
+
+.foot__copy {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  max-width: 100%;
+  margin-top: 1rem;
+}
+
+.foot__copy-address {
+  min-width: 0;
+  margin-right: 0.45rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mist);
+  user-select: all;
+}
+
+.foot__copy button,
+.foot__copy-mail {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--haze);
+  transition:
+    background-color 0.25s var(--ease-out),
+    color 0.25s var(--ease-out),
+    transform 0.35s var(--ease-spring);
+}
+
+.foot__copy button:hover,
+.foot__copy-mail:hover {
+  background: rgba(157, 180, 204, 0.12);
+  color: var(--mist);
+  transform: translateY(-1px);
+}
+
+.foot__copy button[data-copied] {
+  color: var(--mist);
+}
+
+.foot__copy svg {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.foot__copy button[data-copied] svg {
+  animation: foot-tick 0.45s var(--ease-spring);
+}
+
+@keyframes foot-tick {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+.foot__col h2 {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--mist);
+}
+
+.foot__col ul {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.foot__col a {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  transition: color 0.25s var(--ease-out);
+}
+
+.foot__col a:hover {
+  color: var(--mist);
+}
+
+/* the whole logo, large and quiet, with a slow band of light crossing it */
+.foot__mark {
+  aspect-ratio: 5376 / 1336;
+  margin-top: clamp(2.25rem, 4vw, 3.5rem);
+  background:
+    linear-gradient(100deg, transparent 42%, rgba(223, 232, 240, 0.3) 50%, transparent 58%) 150% 0 /
+    250% 100% no-repeat,
+    linear-gradient(180deg, rgba(157, 180, 204, 0.26), rgba(157, 180, 204, 0.07));
+  -webkit-mask: url('/aventis-logo.svg') center / contain no-repeat;
+  mask: url('/aventis-logo.svg') center / contain no-repeat;
+  animation: foot-sweep 9s var(--ease-out) infinite;
+  pointer-events: none;
+}
+
+@keyframes foot-sweep {
+  0%,
+  35% {
+    background-position:
+      150% 0,
+      0 0;
+  }
+  100% {
+    background-position:
+      -50% 0,
+      0 0;
+  }
+}
+
+.foot__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2.5rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--prussian-line);
+  font-size: var(--t-xs);
+}
+
+.foot__bar p:first-child {
+  color: var(--mist);
+}
+
+/* ---------- narrower screens ---------- */
+
+@media (max-width: 860px) {
+  .sec__layout,
+  .integ__layout,
+  .faq__layout,
+  .demo__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .foot__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .foot__brand {
+    grid-column: 1 / -1;
+  }
+
+  .sec__partners ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sec__partners li {
+    border-left: 0;
+    border-top: 1px solid var(--prussian-line);
+  }
+
+  .sec__partners li:first-child {
+    border-top: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .sec__item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .demo__form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,292 @@
+/* Book a demo: on black. The form is one large sentence with the blanks written into it. */
+
+.demo .head {
+  margin-bottom: clamp(1.5rem, 5vh, 3.5rem);
+}
+
+.ask {
+  --reveal-i: 1;
+  display: grid;
+  gap: clamp(1.25rem, 4vh, 2.75rem);
+}
+
+.ask-sentence {
+  max-width: 62rem;
+  font-size: clamp(1.375rem, min(2.7vw, 4.6vh), 2.625rem);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: -0.025em;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.ask-field {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+
+/* text blanks grow with what is typed: a hidden copy of the value sets the width */
+.ask-grow {
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 100%;
+  vertical-align: baseline;
+}
+
+.ask-grow::after {
+  content: attr(data-value);
+  grid-area: 1 / 1;
+  visibility: hidden;
+  white-space: pre;
+  overflow: hidden;
+  padding-inline: 0.12em;
+  border-bottom: 2px solid transparent;
+  line-height: 1.25;
+}
+
+.ask-grow input,
+.ask-choice select {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  border-bottom: 2px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: 1.25;
+  transition: border-color 0.3s var(--ease);
+}
+
+.ask-grow input {
+  grid-area: 1 / 1;
+  width: 100%;
+  padding: 0 0.12em;
+  caret-color: var(--ink);
+}
+
+/* browser autofill keeps the dark ground instead of painting its own */
+.ask-grow input:autofill {
+  -webkit-text-fill-color: var(--ink);
+  box-shadow: inset 0 0 0 100vmax var(--paper);
+}
+
+.ask-grow input::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.ask-choice select {
+  appearance: none;
+  max-width: 100%;
+  padding: 0 0.95em 0 0.12em;
+  cursor: pointer;
+  field-sizing: content;
+}
+
+.ask-choice select:invalid {
+  color: var(--ink-3);
+}
+
+.ask-choice option {
+  color: CanvasText;
+  background: Canvas;
+}
+
+/* a small chevron on each choice */
+.ask-choice::after {
+  content: '';
+  position: absolute;
+  right: 0.2em;
+  top: 50%;
+  width: 0.3em;
+  height: 0.3em;
+  border: solid var(--ink-2);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.ask-grow input:hover,
+.ask-choice select:hover {
+  border-bottom-color: var(--ink-2);
+}
+
+.ask-grow input:focus,
+.ask-choice select:focus {
+  border-bottom-color: var(--ink);
+}
+
+.ask-grow input:focus-visible,
+.ask-choice select:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.ask-grow input:user-invalid,
+.ask-choice select:user-invalid {
+  border-bottom-color: var(--ink);
+  border-bottom-width: 3px;
+}
+
+.ask-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem 1.5rem;
+}
+
+.ask-action .small {
+  max-width: 30rem;
+  text-wrap: pretty;
+}
+
+.ask-action a {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* the sliding twin of the button label is decoration only */
+.ask .btn__label::after {
+  content: attr(data-label) / '';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-grow input,
+  .ask-choice select {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .ask-sentence {
+    line-height: 1.7;
+  }
+}
+
+/* a blank and the full stop after it stay together, so the stop never starts a line */
+.ask-tie {
+  white-space: nowrap;
+}
+
+.ask-tie .ask-field {
+  white-space: normal;
+}
+
+/* on phones the sentence stays a sentence: smaller type, and no blank wider than the line */
+@media (max-width: 540px) {
+  .ask-sentence {
+    font-size: 1.375rem;
+    line-height: 1.75;
+  }
+
+  .ask-field {
+    max-width: calc(100% - 0.5em);
+  }
+
+  .ask-grow,
+  .ask-grow input {
+    max-width: 100%;
+  }
+
+  .ask-choice select {
+    max-width: 100%;
+  }
+
+  .ask-action .btn {
+    width: 100%;
+  }
+}
+
+/* ---------- the pointer that shows how the form works ---------- */
+
+.ask {
+  position: relative;
+}
+
+.ask-cursor {
+  --glide: 650ms;
+  position: absolute;
+  top: -2px;
+  left: -3px;
+  z-index: 2;
+  width: 22px;
+  height: 24px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition:
+    transform var(--glide) cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.45s var(--ease);
+}
+
+.ask-cursor.is-on {
+  opacity: 1;
+}
+
+.ask-cursor svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 8px rgb(0 0 0 / 0.55));
+  transform-origin: 3px 2px;
+  transition: transform 0.17s var(--ease);
+}
+
+.ask-cursor.is-press svg {
+  transform: scale(0.84);
+}
+
+/* a soft ring where it clicks */
+.ask-cursor::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: -11px;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid rgb(255 255 255 / 0.75);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.ask-cursor.is-press::after {
+  animation: ask-ring 0.65s var(--ease);
+}
+
+@keyframes ask-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+/* while the example is typed, the prompts read a little brighter */
+.ask--demo .ask-grow input::placeholder {
+  color: var(--ink-2);
+}
+
+/* the pointer's hover on the button looks like a real hover */
+.ask .btn.is-hover {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.ask .btn.is-hover .btn__label {
+  transform: translateY(-2.75rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-cursor {
+    display: none;
+  }
+}

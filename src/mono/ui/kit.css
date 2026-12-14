@@ -1,0 +1,8 @@
+.wordmark {
+  display: block;
+  height: 1.875rem;
+  aspect-ratio: 5376 / 1336;
+  background-color: currentColor;
+  -webkit-mask: url('/aventis-logo.svg') left center / contain no-repeat;
+  mask: url('/aventis-logo.svg') left center / contain no-repeat;
+}

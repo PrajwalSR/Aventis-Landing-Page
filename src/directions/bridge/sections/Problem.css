@@ -1,0 +1,184 @@
+/*
+  Proof strip and the problem.
+  Proof: one row of four figures on the panel grey, separated by hairlines; numbers count up once.
+  Problem: a 3 by 2 grid of soft white cards that arrive in turn, figure large on top.
+  Sized so the problem section sits on one screen from 1024x700 up.
+*/
+
+/* ---------- proof strip ---------- */
+
+.proof.section {
+  padding-block: clamp(1.75rem, 5vh, 3rem);
+}
+
+.proof__row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.proof__row > li {
+  min-width: 0;
+  padding: 0.25rem clamp(1rem, 2.5vw, 2.5rem);
+  border-left: 1px solid var(--line-strong);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+
+.proof__row > li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.proof__row.is-on > li {
+  opacity: 1;
+  transform: none;
+}
+
+.proof__fig {
+  font-size: clamp(2rem, 1rem + 2.6vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+/* "Under", "%", "Bn": set small beside the figure */
+.proof__small {
+  font-size: 0.5em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+}
+
+.proof__label {
+  max-width: 22ch;
+  margin-top: clamp(0.5rem, 1.4vh, 0.75rem);
+  font-size: var(--t-small);
+  line-height: 1.4;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.proof__cap {
+  margin-top: clamp(1rem, 3vh, 1.75rem);
+}
+
+/* ---------- the problem ---------- */
+
+#problem.problem {
+  padding-block: clamp(2rem, 6vh, 4.5rem);
+}
+
+.problem .head {
+  margin-bottom: clamp(1.25rem, 3.5vh, 2.5rem);
+}
+
+.problem__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+}
+
+.problem__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1rem, 2.6vh, 1.6rem) clamp(1rem, 1.8vw, 1.5rem);
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+  transition-delay: calc(var(--i, 0) * 120ms + 80ms);
+}
+
+.problem__grid.is-on .problem__card {
+  opacity: 1;
+  transform: none;
+}
+
+/* the figure rises inside its own line a beat after its card lands */
+.problem__fig {
+  overflow: clip;
+  margin-bottom: clamp(0.6rem, 2.2vh, 1.4rem);
+  padding-bottom: 0.06em;
+  font-size: clamp(1.875rem, min(4vw, 6.2vh), 3.25rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.problem__fig > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 0.9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 120ms + 260ms);
+}
+
+.problem__grid.is-on .problem__fig > span {
+  transform: none;
+}
+
+.problem__label {
+  padding-top: clamp(0.6rem, 1.8vh, 1rem);
+  border-top: 1px solid var(--line);
+}
+
+.problem__text {
+  margin-top: 0.35rem;
+  font-size: var(--t-small);
+  line-height: 1.45;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- narrower screens ---------- */
+
+@media (max-width: 899px) {
+  .problem__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .proof__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.25rem;
+  }
+
+  .proof__row > li:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .proof__row > li:nth-child(n + 3) {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line-strong);
+  }
+}
+
+@media (max-width: 560px) {
+  .problem__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .problem__fig {
+    font-size: 2.25rem;
+  }
+}
+
+/* ---------- reduced motion: everything in place ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .proof__row > li,
+  .problem__card,
+  .problem__fig > span {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

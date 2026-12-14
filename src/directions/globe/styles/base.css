@@ -1,0 +1,244 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--prussian);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--t-base);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--beacon);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--beacon);
+  color: var(--ink);
+}
+
+/* ---------- layout ---------- */
+
+.band {
+  padding-block: var(--band-y);
+}
+
+.band--dark {
+  background: var(--prussian);
+  color: var(--mist);
+}
+
+.band--deep {
+  background: var(--prussian-deep);
+  color: var(--mist);
+}
+
+.band--light {
+  background: var(--bond);
+  color: var(--ink);
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.band-head {
+  max-width: 60rem;
+  margin-bottom: clamp(1.25rem, 0.75rem + 1.25vw, 2rem);
+}
+
+.band-head > p {
+  margin-top: 0.8rem;
+  font-size: var(--t-md);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 46rem;
+}
+
+.band--dark .band-head > p,
+.band--deep .band-head > p {
+  color: var(--haze);
+}
+
+/* ---------- type ---------- */
+
+.display-1,
+.display-2 {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.display-1 {
+  font-size: var(--t-2xl);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.display-2 {
+  font-size: var(--t-xl);
+  line-height: 1.06;
+}
+
+/* figures, references, table cells */
+.data {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- controls ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0.7rem 1.35rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  font-weight: 600;
+  font-size: var(--t-sm);
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out),
+    color 0.25s var(--ease-out),
+    transform 0.35s var(--ease-spring);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.1s;
+}
+
+.btn--primary {
+  background: var(--beacon);
+  color: var(--ink);
+}
+
+.btn--primary:hover {
+  background: #ffc259;
+}
+
+/* a band of light crosses the button on hover */
+.btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease-out);
+  pointer-events: none;
+}
+
+.btn--primary:hover::after {
+  transform: translateX(120%);
+}
+
+.btn--quiet {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+  opacity: 0.92;
+}
+
+.btn--quiet:hover {
+  background: rgba(157, 180, 204, 0.14);
+  opacity: 1;
+}
+
+.band--light .btn--quiet:hover {
+  background: rgba(12, 27, 43, 0.06);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

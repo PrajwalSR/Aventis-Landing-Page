@@ -1,0 +1,350 @@
+/*
+  Proof strip and the problem.
+  Proof: four giant figures on black, no boxes, grey labels beneath. They rise once on entry;
+  pointing at one quiets the others.
+  Problem: a two-column reader on white. Labels on the left, each with a thin rail that fills
+  while the reader steps on by itself; the selected figure in huge type on the right.
+  Sized so the problem section sits on one screen from 1024x700 up.
+*/
+
+/* ---------- proof strip ---------- */
+
+.proof3.section {
+  padding-block: clamp(2.5rem, 9vh, 5.5rem);
+}
+
+.proof3__row {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(2rem, 5vh, 3rem) clamp(1rem, 3vw, 3rem);
+}
+
+.proof3__row > li {
+  min-width: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+@media (hover: hover) {
+  .proof3__row:hover > li:not(:hover) {
+    opacity: 0.3;
+  }
+}
+
+/* each figure rises inside its own line, one after another */
+.proof3__fig {
+  overflow: clip;
+  padding-bottom: 0.06em;
+  font-size: clamp(2.5rem, 7.2cqi, 6.25rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.proof3__rise {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 1s var(--ease);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+
+.proof3__row.is-on .proof3__rise {
+  transform: none;
+}
+
+/* "Under", "%", "Bn": set small beside the figure */
+.proof3__small {
+  font-size: 0.42em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+}
+
+.proof3__label {
+  max-width: 24ch;
+  margin-top: clamp(0.6rem, 1.8vh, 1rem);
+  font-size: clamp(0.875rem, 0.82rem + 0.2vw, 1rem);
+  line-height: 1.4;
+  color: var(--ink-2);
+  text-wrap: pretty;
+  opacity: 0;
+  transition: opacity 0.8s var(--ease);
+  transition-delay: calc(var(--i, 0) * 110ms + 350ms);
+}
+
+.proof3__row.is-on .proof3__label {
+  opacity: 1;
+}
+
+/* ---------- the problem ---------- */
+
+#problem.problem3 {
+  padding-block: clamp(2rem, 6vh, 4.5rem);
+}
+
+.problem3__head {
+  margin-bottom: clamp(1.25rem, 4vh, 3rem);
+}
+
+.problem3__head .h2 {
+  font-size: clamp(2rem, 1rem + 3vw, 3.5rem);
+}
+
+.problem3__reader {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+/* ---------- left: the six labels ---------- */
+
+.problem3__list {
+  display: grid;
+}
+
+.problem3__item {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: clamp(0.5rem, 1.5vh, 0.9rem) 0 clamp(0.5rem, 1.5vh, 0.9rem) 1.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  text-align: left;
+  letter-spacing: inherit;
+  transition: color 0.3s var(--ease);
+}
+
+.problem3__item:hover {
+  color: var(--ink-2);
+}
+
+.problem3__item.is-on {
+  color: var(--ink);
+}
+
+.problem3__item-text {
+  display: block;
+  font-size: clamp(1.0625rem, 0.8rem + 0.75vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  transition: transform 0.45s var(--ease);
+}
+
+.problem3__item.is-on .problem3__item-text {
+  transform: translateX(0.35rem);
+}
+
+/* a thin rail down the left of each label: solid on the picked one, filling while it steps on */
+.problem3__rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--line);
+  transition: background-color 0.3s var(--ease);
+}
+
+.problem3__list:not(.is-auto) .problem3__item.is-on .problem3__rail {
+  background: var(--ink);
+}
+
+.problem3__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: center top;
+  animation: problem3-fill var(--dwell, 3500ms) linear both;
+}
+
+@keyframes problem3-fill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ---------- right: the selected problem ---------- */
+
+.problem3__answers {
+  container-type: inline-size;
+  display: grid;
+}
+
+/* all six share one cell, so the column keeps the height of the tallest */
+.problem3__answer {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+  transition: visibility 0s linear 0.4s;
+}
+
+.problem3__answer.is-on {
+  visibility: visible;
+  transition: visibility 0s;
+}
+
+.problem3__fig {
+  overflow: clip;
+  padding-bottom: 0.06em;
+  font-size: clamp(2.75rem, 19cqi, 9rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+/* the figure rises into its line; the outgoing one lifts away and fades */
+.problem3__fig > span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-8%);
+  filter: blur(4px);
+  transition:
+    opacity 0.45s var(--ease),
+    transform 0.6s var(--ease),
+    filter 0.45s var(--ease);
+}
+
+.problem3__answer.is-on .problem3__fig > span {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  filter: none;
+  animation: problem3-rise 1.05s var(--ease) 0.18s both;
+}
+
+@keyframes problem3-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12%);
+    filter: blur(5px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.problem3__label,
+.problem3__text {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.4s var(--ease),
+    transform 0.5s var(--ease);
+}
+
+.problem3__answer.is-on .problem3__label,
+.problem3__answer.is-on .problem3__text {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s var(--ease) 0.3s,
+    transform 0.9s var(--ease) 0.3s;
+}
+
+.problem3__answer.is-on .problem3__text {
+  transition-delay: 0.42s;
+}
+
+.problem3__label {
+  margin-top: clamp(1rem, 3vh, 1.75rem);
+  padding-top: clamp(0.75rem, 2vh, 1.1rem);
+  border-top: 1px solid var(--ink);
+  font-size: clamp(1.25rem, 0.9rem + 1vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.problem3__text {
+  max-width: 34ch;
+  margin-top: 0.5rem;
+  font-size: var(--t-lede);
+  line-height: 1.45;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 760px) {
+  .proof3__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .proof3__fig {
+    font-size: clamp(2.25rem, 14cqi, 4.5rem);
+  }
+
+  .problem3__reader {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vh, 2rem);
+  }
+
+  /* the six labels as a two-column set, the answer beneath them */
+  .problem3__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+
+  .problem3__item {
+    padding-left: 0.85rem;
+  }
+
+  .problem3__item-text {
+    font-size: 1rem;
+  }
+
+  .problem3__item.is-on .problem3__item-text {
+    transform: none;
+  }
+}
+
+/* ---------- reduced motion: no stepping, no travel ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .proof3__row > li,
+  .proof3__rise,
+  .proof3__label,
+  .problem3__item,
+  .problem3__item-text,
+  .problem3__rail,
+  .problem3__answer,
+  .problem3__answer.is-on,
+  .problem3__fig > span,
+  .problem3__answer.is-on .problem3__fig > span,
+  .problem3__label,
+  .problem3__text,
+  .problem3__answer.is-on .problem3__label,
+  .problem3__answer.is-on .problem3__text {
+    transition: none;
+  }
+
+  .proof3__rise,
+  .problem3__answer.is-on .problem3__fig > span {
+    transform: none;
+    animation: none;
+  }
+
+  .problem3__fig > span {
+    transform: none;
+  }
+
+  .proof3__label {
+    opacity: 1;
+  }
+
+  .problem3__item.is-on .problem3__item-text {
+    transform: none;
+  }
+
+  .problem3__fill {
+    animation: none;
+  }
+}
