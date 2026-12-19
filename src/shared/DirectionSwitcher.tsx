@@ -1,11 +1,11 @@
-import { DIRECTIONS, type DirectionId } from './directions'
+import { CASE_STUDY, DIRECTIONS, type PageId } from './directions'
 import './DirectionSwitcher.css'
 
 /**
  * A small fixed control in the bottom-right corner for moving between the design
- * directions. Each number is an ordinary link to that direction's page.
+ * directions, with a link to the case study at the end. Each is an ordinary link.
  */
-export default function DirectionSwitcher({ current }: { current: DirectionId }) {
+export default function DirectionSwitcher({ current }: { current: PageId }) {
   return (
     <nav className="direction-switcher" aria-label="Design directions">
       <span className="direction-switcher__label" aria-hidden="true">
@@ -26,6 +26,13 @@ export default function DirectionSwitcher({ current }: { current: DirectionId })
           </a>
         )
       })}
+      <a
+        href={CASE_STUDY.path}
+        className="direction-switcher__study"
+        aria-current={current === CASE_STUDY.id ? 'page' : undefined}
+      >
+        {CASE_STUDY.name}
+      </a>
     </nav>
   )
 }

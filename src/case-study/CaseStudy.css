@@ -1,0 +1,531 @@
+/*
+  The case study. It reads like direction 1: the same tokens, type and buttons, black and
+  white, with a narrow reading column for text and wider galleries for the screenshots.
+*/
+
+.cs-reading {
+  max-width: 46rem;
+}
+
+.cs-section {
+  padding-block: clamp(3rem, 8vh, 5.5rem);
+}
+
+.cs-h3 {
+  font-size: var(--t-h3);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* a heading followed by its intro */
+.cs-reading > .h2 + .lede {
+  margin-top: 1rem;
+}
+
+/* ---------- header and footer ---------- */
+
+.cs-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line);
+  background: rgb(252 252 252 / 0.88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.cs-header .frame {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--header-h);
+}
+
+.cs-header .wordmark {
+  height: 1.6rem;
+}
+
+.cs-header__note {
+  font-size: var(--t-label);
+  color: var(--ink-3);
+  text-align: right;
+}
+
+.cs-footer {
+  border-top: 1px solid var(--line);
+  padding-block: 2rem 5.5rem;
+  font-size: var(--t-small);
+  color: var(--ink-2);
+}
+
+.cs-footer .frame {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cs-footer a:hover {
+  color: var(--ink);
+}
+
+/* ---------- opening ---------- */
+
+.cs-opening {
+  padding-block: clamp(3.5rem, 12vh, 7rem) clamp(1rem, 3vh, 2rem);
+}
+
+.cs-opening .cs-reading {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.cs-opening .lede {
+  max-width: 40rem;
+}
+
+.cs-byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: var(--t-small);
+  color: var(--ink-2);
+}
+
+.cs-byline strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* ---------- TL;DR ---------- */
+
+.cs-summary {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--sheet);
+  box-shadow: var(--lift);
+}
+
+.cs-summary ul,
+.cs-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.cs-summary li,
+.cs-list li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.cs-summary li::before,
+.cs-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.cs-list {
+  margin-top: 1.5rem;
+}
+
+.cs-list strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ---------- grey bands ---------- */
+
+.cs-band {
+  background: var(--panel);
+  padding-block: clamp(3rem, 8vh, 5.5rem);
+}
+
+.cs-band > .frame.cs-section {
+  padding-block: 0;
+}
+
+.cs-band .lede {
+  margin-top: 1rem;
+}
+
+/* ---------- before and after ---------- */
+
+.cs-comparison {
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+}
+
+.cs-comparison__head {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 40rem);
+  gap: 0.5rem var(--gutter);
+  align-items: baseline;
+  margin-bottom: 1.25rem;
+}
+
+.cs-comparison__head p {
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.cs-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+}
+
+.cs-gallery--phones {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 60rem;
+}
+
+.cs-shot {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.cs-shot figcaption {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  font-size: var(--t-label);
+}
+
+.cs-shot figcaption strong {
+  font-weight: 600;
+}
+
+.cs-shot figcaption span {
+  color: var(--ink-3);
+}
+
+.cs-shot a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--sheet);
+  box-shadow: var(--lift);
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.cs-shot a:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.06),
+    0 14px 32px rgb(0 0 0 / 0.1);
+}
+
+.cs-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* the original gets a dashed frame so it reads as the reference, not a fourth option */
+.cs-shot--before a {
+  border-style: dashed;
+  border-color: var(--line-strong);
+}
+
+/* ---------- findings ---------- */
+
+.cs-source {
+  margin-top: 1rem;
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+
+.cs-source a {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.cs-source a:hover {
+  border-color: var(--ink);
+}
+
+.cs-findings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  margin-top: 2rem;
+}
+
+.cs-finding {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--sheet);
+}
+
+.cs-finding p {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+.cs-level {
+  justify-self: start;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.cs-level[data-level='High'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cs-level[data-level='Low'] {
+  color: var(--ink-2);
+  border-style: dashed;
+}
+
+/* ---------- kept and changed ---------- */
+
+.cs-table {
+  margin-top: 2rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--sheet);
+}
+
+.cs-table table {
+  width: 100%;
+  min-width: 52rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.cs-table th,
+.cs-table td {
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  text-wrap: pretty;
+}
+
+.cs-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.cs-table thead th {
+  background: var(--panel);
+  font-size: var(--t-label);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.cs-table tbody th {
+  width: 9rem;
+  font-weight: 500;
+}
+
+.cs-table td {
+  color: var(--ink-2);
+}
+
+.cs-table td:last-child {
+  color: var(--ink);
+}
+
+.cs-table:focus-visible {
+  outline-offset: 2px;
+}
+
+/* ---------- the three directions ---------- */
+
+.cs-directions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  margin-top: 2rem;
+}
+
+.cs-direction {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--sheet);
+  box-shadow: var(--lift);
+}
+
+.cs-direction .tag {
+  color: var(--ink-3);
+}
+
+.cs-direction__idea {
+  color: var(--ink-2);
+}
+
+.cs-direction h4 {
+  margin: 0.5rem 0 0;
+  font-size: var(--t-label);
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.cs-direction ul {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.cs-direction li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.cs-direction li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 0.35rem;
+  height: 1px;
+  background: var(--ink);
+}
+
+.cs-direction > p:not(.cs-direction__idea) {
+  font-size: 0.9375rem;
+}
+
+.cs-direction .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* the button sits at the bottom of every card, so the cards line up */
+.cs-direction > p:last-of-type {
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- note and contact ---------- */
+
+.cs-note {
+  margin-top: 2rem;
+  padding: 1.25rem 1.4rem;
+  border-left: 2px solid var(--ink);
+  background: var(--panel);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+}
+
+.cs-note strong {
+  font-weight: 500;
+}
+
+.cs-note p {
+  margin-top: 0.4rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.cs-contact {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-radius: var(--r-lg);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cs-contact .lede {
+  color: #b8b8b8;
+}
+
+.cs-contact .btn {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.cs-contact .btn:hover {
+  border-color: #d9d9d9;
+  background: #d9d9d9;
+}
+
+.cs-contact .btn--line {
+  background: transparent;
+  color: var(--paper);
+}
+
+.cs-contact .btn--line:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 1000px) {
+  .cs-directions {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-gallery--phones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .cs-comparison__head {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-gallery--phones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-header__note {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-shot a {
+    transition: none;
+  }
+
+  .cs-shot a:hover {
+    transform: none;
+  }
+}

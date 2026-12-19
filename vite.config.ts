@@ -5,13 +5,13 @@ import { type Connect, defineConfig, type Plugin } from 'vite'
 const fromRoot = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
 /**
- * Vercel sends /2 to /2/ (see trailingSlash in vercel.json). This does the same locally, so
+ * Vercel sends /2 to /2/ (and /case-study to /case-study/) (see trailingSlash in vercel.json). This does the same locally, so
  * the dev server and `vite preview` match production instead of serving the root page.
  */
 function directionTrailingSlash(): Plugin {
   const redirect: Connect.NextHandleFunction = (req, res, next) => {
     const [path, query = ''] = (req.url ?? '').split('?')
-    if (path === '/2' || path === '/3') {
+    if (path === '/2' || path === '/3' || path === '/case-study') {
       res.statusCode = 308
       res.setHeader('Location', `${path}/${query ? `?${query}` : ''}`)
       res.end()
@@ -31,6 +31,8 @@ function directionTrailingSlash(): Plugin {
     /    the step-by-step hero   (src/directions/steps)
     /2/  the bridge hero         (src/directions/bridge)
     /3/  the globe hero          (src/directions/globe)
+  and the case study that explains them:
+    /case-study/                 (src/case-study)
   See docs/architecture.md.
 */
 export default defineConfig({
@@ -49,6 +51,7 @@ export default defineConfig({
         steps: fromRoot('./index.html'),
         bridge: fromRoot('./2/index.html'),
         globe: fromRoot('./3/index.html'),
+        caseStudy: fromRoot('./case-study/index.html'),
       },
     },
   },

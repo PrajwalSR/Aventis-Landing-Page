@@ -5,11 +5,12 @@
 The site is a single [Vite](https://vite.dev) multi-page app. Each direction is its own HTML
 entry point, listed under `build.rollupOptions.input` in `vite.config.ts`:
 
-| Entry          | URL   | Script                           |
-| -------------- | ----- | -------------------------------- |
-| `index.html`   | `/`   | `src/directions/steps/main.tsx`  |
-| `2/index.html` | `/2/` | `src/directions/bridge/main.tsx` |
-| `3/index.html` | `/3/` | `src/directions/globe/main.tsx`  |
+| Entry                   | URL            | Script                           |
+| ----------------------- | -------------- | -------------------------------- |
+| `index.html`            | `/`            | `src/directions/steps/main.tsx`  |
+| `2/index.html`          | `/2/`          | `src/directions/bridge/main.tsx` |
+| `3/index.html`          | `/3/`          | `src/directions/globe/main.tsx`  |
+| `case-study/index.html` | `/case-study/` | `src/case-study/main.tsx`        |
 
 The pages are separate documents, not client-side routes. Each loads only its own JavaScript
 and CSS, so the directions cannot affect each other's styles, and three.js is downloaded only on
@@ -23,8 +24,9 @@ production.
 
 Code is shared where it carries facts or logic, and kept apart where it carries design:
 
-- `src/shared/` is used by every direction: `mountDirection()` renders a direction's `App`
-  together with the `DirectionSwitcher`, and `directions.ts` lists the directions in order.
+- `src/shared/` is used by every page: `mountDirection()` renders a page's `App` together
+  with the `DirectionSwitcher`, and `directions.ts` lists the directions in order and the case
+  study after them.
   The switcher carries its own colours and type, so it looks the same on every page.
 - `src/mono/` is shared by the two monochrome directions, steps and bridge, which were built on
   the same design system:
@@ -32,6 +34,9 @@ Code is shared where it carries facts or logic, and kept apart where it carries 
   - `hero/shared.tsx`: the headline, lede and calls to action
   - `lib/`: number formatting, in-view and reduced-motion hooks, a looping timeline
   - `ui/kit.tsx`, `ui/kit.css`, `styles/tokens.css`: buttons, tags, scroll reveals and tokens
+- The case study (`src/case-study/`) reads like direction 1, so it uses the mono tokens and
+  kit and direction 1's base styles, plus its own stylesheet. Its screenshots are in
+  `public/case-study/`.
 - Everything else lives inside the direction's own folder, so a direction can be changed or
   dropped without touching the others.
 

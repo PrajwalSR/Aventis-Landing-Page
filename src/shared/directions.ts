@@ -6,3 +6,9 @@ export const DIRECTIONS = [
 ] as const
 
 export type DirectionId = (typeof DIRECTIONS)[number]['id']
+
+/** The case study, which explains how the directions were made. */
+export const CASE_STUDY = { id: 'case-study', path: '/case-study/', name: 'Case study' } as const
+
+/** Every page the switcher can mark as current. */
+export type PageId = DirectionId | typeof CASE_STUDY.id
